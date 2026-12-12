@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farhan Trader | Official P2P USDT Desk</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0b0e11; color: #eaecef; padding: 14px; padding-bottom: 50px; }
+    .box { max-width: 520px; margin: 0 auto 14px; background: #181a20; border: 1px solid #2b3139; border-radius: 12px; padding: 14px; }
+    h1 { font-size: 18px; color: #f0b90b; }
+    .sub { font-size: 12px; color: #0ecb81; margin-top: 2px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid #252930; font-size: 13px; flex-wrap: wrap; }
+    .row:last-child { border-bottom: none; }
+    .muted { color: #848e9c; }
+    .gold { color: #f0b90b; font-weight: bold; }
+    .green { color: #0ecb81; font-weight: bold; }
+    .red { color: #f6465d; font-size: 12px; margin-top: 6px; }
+    .btn { display: block; width: 100%; padding: 13px; margin-top: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-green { background: #0ecb81; color: #000; }
+    .btn-gold { background: #f0b90b; color: #000; }
+    .btn-google { background: #ffffff; color: #111827; }
+    .btn-dark { background: #2b3139; color: #eaecef; }
+    .btn-wa { background: #25d366; color: #000; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .grid2 .btn { margin-top: 0; font-size: 13px; padding: 10px; }
+    label { display: block; font-size: 12px; color: #848e9c; margin: 10px 0 5px; }
+    input, select { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #2b3139; background: #0b0e11; color: #eaecef; font-size: 14px; }
+    .hide { display: none; }
+    .msg-bar { background: #1f2924; border: 1px solid #0ecb81; color: #eaecef; padding: 10px; border-radius: 8px; font-size: 12px; margin-top: 10px; word-break: break-word; }
+    .user-pill { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #12241b; border: 1px solid #0ecb81; border-radius: 8px; padding: 9px 11px; margin-top: 10px; font-size: 12px; }
+    .mini-btn { background: #2b3139; color: #eaecef; border: none; border-radius: 6px; padding: 5px 9px; font-size: 11px; cursor: pointer; }
+    img { max-width: 100%; max-height: 180px; margin-top: 8px; border-radius: 8px; display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Farhan Trader — Official P2P</h1>
+    <div class="sub">● Direct USDT Buy Desk</div>
+    <div class="row" style="margin-top:8px;"><span class="muted">Owner Email:</span><strong>hk03356677859@gmail.com</strong></div>
+    <div class="row"><span class="muted">WhatsApp:</span><strong>03356677859</strong></div>
+    <div class="row"><span class="muted">Meezan Bank:</span><strong>12340104613615</strong></div>
+
+    <button type="button" id="googleLoginBtn" class="btn btn-google" onclick="togglePanel('googlePanel')">G &nbsp;Sign in with Google</button>
+    <div id="userLoggedBar" class="user-pill hide">
+      <div>
+        <div class="green" id="loggedUserName">Google User</div>
+        <div class="muted" id="loggedUserEmail"></div>
+      </div>
+      <button type="button" class="mini-btn" onclick="logoutGoogle()">Logout</button>
+    </div>
+
+    <div class="grid2">
+      <button type="button" class="btn btn-dark" onclick="togglePanel('walletPanel')">Create Wallet</button>
+      <button type="button" class="btn btn-gold" onclick="connectBinance()">Connect Binance</button>
+    </div>
+
+    <button type="button" id="ownerStockLimitBtn" class="btn btn-dark hide" onclick="togglePanel('adminPanel')">Set USDT Stock & Limit</button>
+
+    <div id="statusMsg" class="msg-bar hide"></div>
+  </div>
+
+  <!-- Google Login Panel -->
+  <div id="googlePanel" class="box hide">
+    <h3 style="color:#f0b90b; margin-bottom:6px;">Google Account Sign-In</h3>
+    <label>Your Name</label>
+    <input type="text" id="gName" placeholder="Enter your name" />
+    <label>Gmail Address</label>
+    <input type="email" id="gEmail" placeholder="example@gmail.com" />
+    <button type="button" class="btn btn-google" onclick="doGoogleLogin()">Continue with Google</button>
+  </div>
+
+  <!-- Create Wallet Panel -->
+  <div id="walletPanel" class="box hide">
+    <h3 style="color:#f0b90b; margin-bottom:6px;">Create P2P Wallet</h3>
+    <label>Wallet Name</label>
+    <input type="text" id="wName" placeholder="My USDT Wallet" />
+    <label>Network</label>
+    <select id="wNet">
+      <option value="TRC20">TRC20</option>
+      <option value="BEP20">BEP20</option>
+      <option value="Binance Pay">Binance Pay</option>
+    </select>
+    <label>Wallet Address / ID</label>
+    <input type="text" id="wAddr" placeholder="Paste or tap Generate" />
+    <button type="button" class="btn btn-dark" onclick="makeAddr()">Generate Address</button>
+    <button type="button" class="btn btn-gold" onclick="saveWallet()">Save Wallet</button>
+  </div>
+
+  <!-- Binance Connect Panel -->
+  <div id="binancePanel" class="box hide">
+    <h3 style="color:#f0b90b; margin-bottom:6px;">Connect Binance Wallet</h3>
+    <label>Binance Wallet Address or Binance Pay ID</label>
+    <input type="text" id="bAddr" placeholder="Enter Binance Address or Pay ID" />
+    <button type="button" class="btn btn-gold" onclick="saveBinance()">Connect Binance</button>
+  </div>
+
+  <!-- Owner-Only Stock & Limit Panel -->
+  <div id="adminPanel" class="box hide">
+    <h3 style="color:#f0b90b; margin-bottom:6px;">Set Stock, Rate & Limit</h3>
+    <label>Available USDT Stock</label>
+    <input type="number" id="setStock" value="5000" />
+    <label>Rate (PKR per USDT)</label>
+    <input type="number" id="setRate" value="276.50" step="0.01" />
+    <label>Min Limit (USDT)</label>
+    <input type="number" id="setMin" value="10" />
+    <label>Max Limit (USDT)</label>
+    <input type="number" id="setMax" value="2000" />
+    <button type="button" class="btn btn-gold" onclick="saveAdmin()">Update Settings</button>
+  </div>
+
+  <!-- Main P2P Card -->
+  <div id="homeCard" class="box">
+    <div class="row"><span class="muted">Seller:</span><strong>Farhan Trader</strong></div>
+    <div class="row"><span class="muted">Price:</span><span class="gold" id="dRate">276.50 PKR</span></div>
+    <div class="row"><span class="muted">Available USDT:</span><span class="green" id="dStock">5,000 USDT</span></div>
+    <div class="row"><span class="muted">Limit:</span><strong id="dLimit">10 - 2,000 USDT</strong></div>
+    <div class="row"><span class="muted">Bank:</span><strong>Meezan Bank (12340104613615)</strong></div>
+
+    <button type="button" class="btn btn-green" onclick="openBuyBox()">Buy USDT</button>
+  </div>
+
+  <!-- Buy USDT + Upload Transaction Receipt Box -->
+  <div id="buyCard" class="box hide">
+    <button type="button" class="btn btn-dark" style="margin-top:0; margin-bottom:10px; padding:8px;" onclick="backHome()">← Back</button>
+    <h3 style="color:#0ecb81; margin-bottom:6px;">Buy USDT & Upload Transaction Receipt</h3>
+    <div class="row"><span class="muted">Your Allowed Limit:</span><strong id="bLimit">10 - 2,000 USDT</strong></div>
+    <div class="row"><span class="muted">Available USDT:</span><strong id="bStock">5,000 USDT</strong></div>
+
+    <label>Kitne USDT Buy Karne Hain? (Amount)</label>
+    <input type="number" id="buyQty" placeholder="Enter USDT amount" oninput="calcPkr()" />
+
+    <label>Your Receiving Wallet / Binance ID</label>
+    <input type="text" id="buyWallet" placeholder="Enter wallet address" />
+
+    <div class="row" style="margin-top:8px;">
+      <span class="muted">Total PKR to Send:</span>
+      <span class="gold" id="totalPkr">0 PKR</span>
+    </div>
+
+    <div style="background:#0b0e11; border:1px dashed #f0b90b; border-radius:8px; padding:10px; margin-top:10px; font-size:13px;">
+      <div><strong>Bank:</strong> Meezan Bank</div>
+      <div><strong>Account Title:</strong> Farhan Trader</div>
+      <div><strong>Account No:</strong> <span class="gold">12340104613615</span></div>
+    </div>
+
+    <label>Upload Transaction Receipt (Screenshot)</label>
+    <input type="file" id="txReceipt" accept="image/*" onchange="showImg(this)" />
+    <img id="prevImg" alt="Transaction Receipt" />
+
+    <div id="buyErr" class="red hide"></div>
+
+    <button type="button" class="btn btn-green" onclick="prepareOrder()">Confirm & Prepare WhatsApp Order</button>
+
+    <div id="waBox" class="hide" style="margin-top:12px; background:#12241b; border:1px solid #25d366; border-radius:8px; padding:12px;">
+      <div style="font-size:13px; margin-bottom:8px;">WhatsApp: <strong class="green">03356677859</strong></div>
+      <a id="waLink" href="https://wa.me/923356677859" target="_blank" rel="noopener" class="btn btn-wa">Open WhatsApp (03356677859)</a>
+    </div>
+  </div>
+
+  <script>
+    var ADMIN_EMAIL = "hk03356677859@gmail.com";
+    var cfg = { stock: 5000, rate: 276.50, min: 10, max: 2000 };
+    var savedWallet = "";
+    var currentUser = null;
+    var receiptDone = false;
+
+    function showStatus(text) {
+      var el = document.getElementById("statusMsg");
+      if (el) {
+        el.textContent = text;
+        el.className = "msg-bar";
+      }
+    }
+
+    function isOwner() {
+      return Boolean(
+        currentUser &&
+        currentUser.email &&
+        currentUser.email.trim().toLowerCase() === ADMIN_EMAIL
+      );
+    }
+
+    function updateUserUI() {
+      var btn = document.getElementById("googleLoginBtn");
+      var bar = document.getElementById("userLoggedBar");
+      var adminBtn = document.getElementById("ownerStockLimitBtn");
+      var adminPanel = document.getElementById("adminPanel");
+
+      if (currentUser && currentUser.email) {
+        btn.className = "btn btn-google hide";
+        bar.className = "user-pill";
+        document.getElementById("loggedUserName").textContent = currentUser.name || "Google User";
+        document.getElementById("loggedUserEmail").textContent = currentUser.email;
+      } else {
+        btn.className = "btn btn-google";
+        bar.className = "user-pill hide";
+      }
+
+      if (isOwner()) {
+        adminBtn.className = "btn btn-dark";
+      } else {
+        adminBtn.className = "btn btn-dark hide";
+        adminPanel.className = "box hide";
+      }
+    }
+
+    function togglePanel(id) {
+      if (id === "adminPanel" && !isOwner()) {
+        showStatus("Stock & Limit sirf hk03356677859@gmail.com ke liye hai.");
+        return;
+      }
+      var ids = ["googlePanel", "walletPanel", "binancePanel", "adminPanel"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (!el) continue;
+        if (ids[i] === id) {
+          el.className = el.className.indexOf("hide") !== -1 ? "box" : "box hide";
+        } else {
+          el.className = "box hide";
+        }
+      }
+    }
+
+    function doGoogleLogin() {
+      var email = document.getElementById("gEmail").value.trim();
+      var name = document.getElementById("gName").value.trim() || (email ? email.split("@")[0] : "");
+      if (!email || email.indexOf("@") === -1) {
+        showStatus("Sahi Gmail address enter karein.");
+        return;
+      }
+      currentUser = { name: name, email: email };
+      document.getElementById("googlePanel").className = "box hide";
+      updateUserUI();
+      showStatus("Logged in: " + email);
+    }
+
+    function logoutGoogle() {
+      currentUser = null;
+      updateUserUI();
+      showStatus("Logged out.");
+    }
+
+    function connectBinance() {
+      try {
+        var provider = window.BinanceChain || window.ethereum;
+        if (provider && typeof provider.request === "function") {
+          provider.request({ method: "eth_requestAccounts" }).then(function (accs) {
+            if (accs && accs.length > 0) {
+              savedWallet = accs[0];
+              document.getElementById("buyWallet").value = savedWallet;
+              document.getElementById("binancePanel").className = "box hide";
+              showStatus("Binance Connected: " + savedWallet);
+            }
+          }).catch(function () {
+            togglePanel("binancePanel");
+          });
+          return;
+        }
+      } catch (e) {}
+      togglePanel("binancePanel");
+    }
+
+    function refreshAll() {
+      document.getElementById("dRate").textContent = Number(cfg.rate).toFixed(2) + " PKR";
+      document.getElementById("dStock").textContent = Number(cfg.stock).toLocaleString() + " USDT";
+      document.getElementById("dLimit").textContent = cfg.min + " - " + cfg.max + " USDT";
+      document.getElementById("bLimit").textContent = cfg.min + " - " + cfg.max + " USDT";
+      document.getElementById("bStock").textContent = Number(cfg.stock).toLocaleString() + " USDT";
+    }
+
+    function openBuyBox() {
+      document.getElementById("homeCard").className = "box hide";
+      document.getElementById("buyCard").className = "box";
+      document.getElementById("buyErr").className = "red hide";
+      if (savedWallet && !document.getElementById("buyWallet").value) {
+        document.getElementById("buyWallet").value = savedWallet;
+      }
+      refreshAll();
+    }
+
+    function backHome() {
+      document.getElementById("buyCard").className = "box hide";
+      document.getElementById("homeCard").className = "box";
+    }
+
+    function calcPkr() {
+      var q = parseFloat(document.getElementById("buyQty").value) || 0;
+      document.getElementById("totalPkr").textContent = Math.round(q * cfg.rate).toLocaleString() + " PKR";
+    }
+
+    function makeAddr() {
+      var r = Math.random().toString(36).substring(2, 12) + Math.random().toString(36).substring(2, 12);
+      document.getElementById("wAddr").value = "T" + r.toUpperCase();
+    }
+
+    function saveWallet() {
+      var addr = document.getElementById("wAddr").value.trim() || ("T" + Math.random().toString(36).substring(2, 14).toUpperCase());
+      savedWallet = addr;
+      document.getElementById("buyWallet").value = addr;
+      document.getElementById("walletPanel").className = "box hide";
+      showStatus("Wallet Saved: " + addr);
+    }
+
+    function saveBinance() {
+      var b = document.getElementById("bAddr").value.trim();
+      if (!b) {
+        showStatus("Binance Wallet Address ya Pay ID likhein.");
+        return;
+      }
+      savedWallet = b;
+      document.getElementById("buyWallet").value = b;
+      document.getElementById("binancePanel").className = "box hide";
+      showStatus("Binance Connected: " + b);
+    }
+
+    function saveAdmin() {
+      if (!isOwner()) {
+        showStatus("Access denied.");
+        return;
+      }
+      var s = parseFloat(document.getElementById("setStock").value);
+      var r = parseFloat(document.getElementById("setRate").value);
+      var mn = parseFloat(document.getElementById("setMin").value);
+      var mx = parseFloat(document.getElementById("setMax").value);
+      if (!isNaN(s) && s >= 0) cfg.stock = s;
+      if (!isNaN(r) && r > 0) cfg.rate = r;
+      if (!isNaN(mn) && mn > 0) cfg.min = mn;
+      if (!isNaN(mx) && mx >= cfg.min) cfg.max = mx;
+      refreshAll();
+      document.getElementById("adminPanel").className = "box hide";
+      showStatus("Updated: Stock " + cfg.stock + " USDT | Limit " + cfg.min + "-" + cfg.max + " USDT");
+    }
+
+    function showImg(input) {
+      if (input.files && input.files[0]) {
+        receiptDone = true;
+        var img = document.getElementById("prevImg");
+        img.src = URL.createObjectURL(input.files[0]);
+        img.style.display = "block";
+      }
+    }
+
+    function prepareOrder() {
+      var qty = parseFloat(document.getElementById("buyQty").value);
+      var wal = document.getElementById("buyWallet").value.trim();
+      var err = document.getElementById("buyErr");
+
+      if (isNaN(qty) || qty < cfg.min || qty > cfg.max) {
+        err.textContent = "USDT " + cfg.min + " se " + cfg.max + " ke darmiyan likhein.";
+        err.className = "red";
+        return;
+      }
+      if (qty > cfg.stock) {
+        err.textContent = "Available USDT (" + cfg.stock + ") se zyada nahi ho sakta.";
+        err.className = "red";
+        return;
+      }
+      if (!wal) {
+        err.textContent = "Apna wallet address ya Binance ID likhein.";
+        err.className = "red";
+        return;
+      }
+      if (!receiptDone) {
+        err.textContent = "Transaction receipt screenshot upload karein.";
+        err.className = "red";
+        return;
+      }
+
+      err.className = "red hide";
+      var pkr = Math.round(qty * cfg.rate);
+      cfg.stock = Math.max(0, Number((cfg.stock - qty).toFixed(2)));
+      refreshAll();
+
+      var userLine = currentUser && currentUser.email ? ("Buyer Gmail: " + currentUser.email + "\n") : "";
+      var msg =
+        "Farhan Trader P2P Order\n" +
+        "Owner Email: hk03356677859@gmail.com\n" +
+        userLine +
+        "Buy USDT: " + qty + " USDT\n" +
+        "Total PKR: " + pkr + " PKR\n" +
+        "Bank: Meezan Bank 12340104613615\n" +
+        "Wallet: " + wal + "\n" +
+        "Receipt uploaded.";
+
+      document.getElementById("waLink").href = "https://wa.me/923356677859?text=" + encodeURIComponent(msg);
+      document.getElementById("waBox").className = "";
+      showStatus("Order ready! Neeche Open WhatsApp button dabayein.");
+    }
+
+    updateUserUI();
+    refreshAll();
+  </script>
+</body>
+</html>

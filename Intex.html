@@ -38,8 +38,7 @@
   <div class="box">
     <h1>Farhan Trader — Official P2P</h1>
     <div class="sub">● Direct USDT Buy Desk</div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Owner Email:</span><strong>.com</strong></div>
-    <div class="row"><span class="muted">WhatsApp:</span><strong>03356677859</strong></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">WhatsApp:</span><strong>03356677859</strong></div>
     <div class="row"><span class="muted">Meezan Bank:</span><strong>12340104613615</strong></div>
 
     <button type="button" id="googleLoginBtn" class="btn btn-google" onclick="togglePanel('googlePanel')">G &nbsp;Sign in with Google</button>
@@ -208,7 +207,7 @@
 
     function togglePanel(id) {
       if (id === "adminPanel" && !isOwner()) {
-        showStatus("Stock & Limit sirf hk03356677859@gmail.com ke liye hai.");
+        showStatus("Access denied.");
         return;
       }
       var ids = ["googlePanel", "walletPanel", "binancePanel", "adminPanel"];
@@ -376,7 +375,6 @@
       var userLine = currentUser && currentUser.email ? ("Buyer Gmail: " + currentUser.email + "\n") : "";
       var msg =
         "Farhan Trader P2P Order\n" +
-        "Owner Email: hk03356677859@gmail.com\n" +
         userLine +
         "Buy USDT: " + qty + " USDT\n" +
         "Total PKR: " + pkr + " PKR\n" +

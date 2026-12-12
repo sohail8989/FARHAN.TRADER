@@ -191,7 +191,7 @@
         btn.className = "btn btn-google hide";
         bar.className = "user-pill";
         document.getElementById("loggedUserName").textContent = currentUser.name || "Google User";
-        document.getElementById("loggedUserEmail").textContent = currentUser.email;
+        document.getElementById("loggedUserEmail").textContent = isOwner() ? "Owner Account" : "User Account";
       } else {
         btn.className = "btn btn-google";
         bar.className = "user-pill hide";
@@ -232,7 +232,7 @@
       currentUser = { name: name, email: email };
       document.getElementById("googlePanel").className = "box hide";
       updateUserUI();
-      showStatus("Logged in: " + email);
+      showStatus(isOwner() ? "Owner panel unlocked." : "Logged in successfully.");
     }
 
     function logoutGoogle() {
@@ -372,7 +372,7 @@
       cfg.stock = Math.max(0, Number((cfg.stock - qty).toFixed(2)));
       refreshAll();
 
-      var userLine = currentUser && currentUser.email ? ("Buyer Gmail: " + currentUser.email + "\n") : "";
+      var userLine = currentUser && currentUser.name ? ("Buyer: " + currentUser.name + "\n") : "";
       var msg =
         "Farhan Trader P2P Order\n" +
         userLine +

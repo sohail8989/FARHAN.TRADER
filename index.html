@@ -38,8 +38,7 @@
   <div class="box">
     <h1>Farhan Trader — Official P2P</h1>
     <div class="sub">● Direct USDT Buy Desk</div>
-    <div class="row" style="margin-top:8px;"><span class="muted">Owner Email:</span><strong>hk03356677859@gmail.com</strong></div>
-    <div class="row"><span class="muted">WhatsApp:</span><strong>03356677859</strong></div>
+    <div class="row" style="margin-top:8px;"><span class="muted">WhatsApp:</span><strong>03356677859</strong></div>
     <div class="row"><span class="muted">Meezan Bank:</span><strong>12340104613615</strong></div>
 
     <button type="button" id="googleLoginBtn" class="btn btn-google" onclick="togglePanel('googlePanel')">G &nbsp;Sign in with Google</button>
@@ -192,7 +191,7 @@
         btn.className = "btn btn-google hide";
         bar.className = "user-pill";
         document.getElementById("loggedUserName").textContent = currentUser.name || "Google User";
-        document.getElementById("loggedUserEmail").textContent = currentUser.email;
+        document.getElementById("loggedUserEmail").textContent = isOwner() ? "Owner Account" : "User Account";
       } else {
         btn.className = "btn btn-google";
         bar.className = "user-pill hide";
@@ -208,7 +207,7 @@
 
     function togglePanel(id) {
       if (id === "adminPanel" && !isOwner()) {
-        showStatus("Stock & Limit sirf hk03356677859@gmail.com ke liye hai.");
+        showStatus("Access denied.");
         return;
       }
       var ids = ["googlePanel", "walletPanel", "binancePanel", "adminPanel"];
@@ -233,7 +232,7 @@
       currentUser = { name: name, email: email };
       document.getElementById("googlePanel").className = "box hide";
       updateUserUI();
-      showStatus("Logged in: " + email);
+      showStatus(isOwner() ? "Owner panel unlocked." : "Logged in successfully.");
     }
 
     function logoutGoogle() {
@@ -373,10 +372,9 @@
       cfg.stock = Math.max(0, Number((cfg.stock - qty).toFixed(2)));
       refreshAll();
 
-      var userLine = currentUser && currentUser.email ? ("Buyer Gmail: " + currentUser.email + "\n") : "";
+      var userLine = currentUser && currentUser.name ? ("Buyer: " + currentUser.name + "\n") : "";
       var msg =
         "Farhan Trader P2P Order\n" +
-        "Owner Email: hk03356677859@gmail.com\n" +
         userLine +
         "Buy USDT: " + qty + " USDT\n" +
         "Total PKR: " + pkr + " PKR\n" +
@@ -393,4 +391,5 @@
     refreshAll();
   </script>
 </body>
-</html>
+  </html>
+  
